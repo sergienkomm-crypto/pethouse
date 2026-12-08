@@ -7,6 +7,7 @@ import { AppProvider, ApplicationForm, useApp } from './src/store';
 import { Nav, NavContext, Tab } from './src/nav';
 import { colors, radius, spacing } from './src/theme';
 import { ScreenTransition } from './src/anim';
+import { webAppColumn } from './src/webLayout';
 import { NavigationBar } from './src/components/NavigationBar';
 import { MeetSheet } from './src/components/Sheets';
 import { T } from './src/components/ui';
@@ -35,13 +36,21 @@ type Route =
   | { name: 'success'; kind: SuccessKind; petId: string; amount?: number; monthly?: boolean; day?: string; time?: string; chatId?: string };
 
 export default function App() {
-  return (
+  const app = (
     <SafeAreaProvider>
       <AppProvider>
         <Root />
       </AppProvider>
     </SafeAreaProvider>
   );
+
+  return Platform.OS === 'web' ? (
+    <View style={{ flex: 1, backgroundColor: colors.primarySoft }}>
+      <View testID="web-app-column" style={[webAppColumn, { flex: 1, backgroundColor: colors.bg }]}>
+        {app}
+      </View>
+    </View>
+  ) : app;
 }
 
 // Тост, що м’яко з’являється й зникає

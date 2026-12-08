@@ -1,6 +1,7 @@
 import React from 'react';
-import { ScrollView, View, useWindowDimensions } from 'react-native';
+import { ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useAppWindowDimensions } from '../webLayout';
 import { colors, spacing, SCREEN_PADDING } from '../theme';
 import { useApp, recommended } from '../store';
 import { useNav } from '../nav';
@@ -14,7 +15,7 @@ export function Home() {
   const app = useApp();
   const nav = useNav();
   const insets = useSafeAreaInsets();
-  const { width } = useWindowDimensions();
+  const { width } = useAppWindowDimensions();
   const cardW = Math.min((width - SCREEN_PADDING * 2 - spacing.md) / 2 + 8, 200);
 
   const supportedPets = app.supported.map(petById).filter(Boolean) as typeof pets;

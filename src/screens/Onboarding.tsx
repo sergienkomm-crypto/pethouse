@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
-import { Image, Pressable, ScrollView, Text, View, useWindowDimensions } from 'react-native';
+import { Image, Pressable, ScrollView, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useAppWindowDimensions } from '../webLayout';
 import { colors, radius, shadow, spacing } from '../theme';
 import { Need, PrefSpecies, Prefs } from '../store';
 import { pets } from '../data/pets';
@@ -22,7 +23,7 @@ const needsList: { key: Need; emoji: string; label: string; tint: string }[] = [
 
 export function Onboarding({ onDone, onLogin }: { onDone: (p: Prefs) => void; onLogin: () => void }) {
   const insets = useSafeAreaInsets();
-  const { height, width } = useWindowDimensions();
+  const { height, width } = useAppWindowDimensions();
   const [step, setStep] = useState(0);
   const [species, setSpecies] = useState<PrefSpecies>('any');
   const [needs, setNeeds] = useState<Need[]>([]);

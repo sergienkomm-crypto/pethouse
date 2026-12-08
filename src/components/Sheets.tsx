@@ -1,6 +1,7 @@
 import React from 'react';
 import { Modal, Pressable, View } from 'react-native';
 import { colors, radius, spacing, SCREEN_PADDING } from '../theme';
+import { webAppColumn } from '../webLayout';
 import { petById } from '../data/pets';
 import { PrimaryButton, SecondaryButton, T } from './ui';
 
@@ -8,7 +9,7 @@ function Sheet({ visible, onClose, children }: { visible: boolean; onClose: () =
   return (
     <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
       <Pressable style={{ flex: 1, backgroundColor: colors.overlay }} onPress={onClose} />
-      <View style={{ backgroundColor: colors.surface, borderTopLeftRadius: radius.lg, borderTopRightRadius: radius.lg, padding: SCREEN_PADDING, paddingBottom: spacing.xl, gap: spacing.lg }}>
+      <View style={[webAppColumn, { backgroundColor: colors.surface, borderTopLeftRadius: radius.lg, borderTopRightRadius: radius.lg, padding: SCREEN_PADDING, paddingBottom: spacing.xl, gap: spacing.lg }]}>
         <View style={{ alignSelf: 'center', width: 40, height: 4, borderRadius: 2, backgroundColor: colors.border }} />
         {children}
       </View>

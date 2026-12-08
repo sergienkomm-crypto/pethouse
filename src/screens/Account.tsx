@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { Alert, Modal, Pressable, ScrollView, Text, TextInput, View, useWindowDimensions } from 'react-native';
+import { Alert, Modal, Pressable, ScrollView, Text, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useAppWindowDimensions, webAppColumn } from '../webLayout';
 import { colors, radius, spacing, SCREEN_PADDING, type, shadow } from '../theme';
 import { useApp } from '../store';
 import { useNav } from '../nav';
@@ -14,7 +15,7 @@ export function Account() {
   const app = useApp();
   const nav = useNav();
   const insets = useSafeAreaInsets();
-  const { width } = useWindowDimensions();
+  const { width } = useAppWindowDimensions();
   const [tab, setTab] = useState<Tab>('support');
   const [kind, setKind] = useState<'mine' | 'found'>('mine');
   const [adding, setAdding] = useState(false);
@@ -127,7 +128,7 @@ function ListingModal({ visible, kind, onClose }: { visible: boolean; kind: 'min
   return (
     <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
       <Pressable style={{ flex: 1, backgroundColor: colors.overlay }} onPress={onClose} />
-      <View style={{ backgroundColor: colors.surface, borderTopLeftRadius: radius.lg, borderTopRightRadius: radius.lg, padding: SCREEN_PADDING, gap: spacing.md }}>
+      <View style={[webAppColumn, { backgroundColor: colors.surface, borderTopLeftRadius: radius.lg, borderTopRightRadius: radius.lg, padding: SCREEN_PADDING, gap: spacing.md }]}>
         <T variant="h2">{kind === 'mine' ? 'Моя тварина' : 'Знайшов тварину'}</T>
         <TextInput style={input} value={name} onChangeText={setName} placeholder={kind === 'mine' ? 'Ім’я тварини' : 'Хто це? (кіт, собака…)'} placeholderTextColor={colors.textSecondary} />
         <TextInput style={input} value={city} onChangeText={setCity} placeholder="Місто" placeholderTextColor={colors.textSecondary} />

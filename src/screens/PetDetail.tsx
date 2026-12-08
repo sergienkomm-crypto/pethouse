@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
-import { Image, NativeScrollEvent, NativeSyntheticEvent, ScrollView, View, useWindowDimensions } from 'react-native';
+import { Image, NativeScrollEvent, NativeSyntheticEvent, ScrollView, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useAppWindowDimensions } from '../webLayout';
 import { colors, radius, shadow, spacing, SCREEN_PADDING } from '../theme';
 import { useApp } from '../store';
 import { useNav } from '../nav';
@@ -20,7 +21,7 @@ export function PetDetail({ id }: { id: string }) {
   const app = useApp();
   const nav = useNav();
   const insets = useSafeAreaInsets();
-  const { width } = useWindowDimensions();
+  const { width } = useAppWindowDimensions();
   const [page, setPage] = useState(0);
   const pet = petById(id);
   const fav = useFavorite(id);
